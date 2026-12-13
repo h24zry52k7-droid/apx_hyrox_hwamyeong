@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>[A안] APX 화명 · 5월 인천 하이록스 실전 준비</title>
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --surface: #14161a;
+      --surface-2: #1c1f25;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7fa;
+      --muted: #9aa3b2;
+      --accent: #f97316;
+      --accent-dark: #ea580c;
+      --green: #22c55e;
+      --naver: #03c75a;
+      --naver-dark: #02b351;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+
+    .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 12, 14, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 54px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: -0.02em; font-size: 15.5px; }
+    .brand-badge {
+      background: var(--accent); color: #fff;
+      font-family: "Barlow Condensed", "Pretendard", sans-serif;
+      font-weight: 900; font-size: 11.5px; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.04em;
+    }
+    .loc-pill {
+      font-size: 12px; color: var(--muted); background: var(--surface);
+      border: 1px solid var(--border); padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .hero-wrap { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); background: #090a0c; }
+    #heroCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0.72; pointer-events: none; }
+    .hero-scrim {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 22% 45%, rgba(249, 115, 22, 0.18), transparent 52%),
+                  linear-gradient(180deg, rgba(9, 10, 12, 0.55) 0%, rgba(9, 10, 12, 0.88) 100%);
+    }
+
+    .hero { position: relative; z-index: 2; padding: 28px 0 36px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+    @media (min-width: 820px) {
+      .hero { padding: 56px 0 60px; }
+      .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 40px; }
+    }
+
+    .hero-kicker { font-size: 13.5px; font-weight: 800; color: #fdba74; margin-bottom: 8px; letter-spacing: 0.02em; }
+    .hero h1 {
+      margin: 0 0 14px; font-size: clamp(34px, 7.6vw, 54px); line-height: 1.08;
+      font-weight: 900; letter-spacing: -0.03em; word-break: keep-all;
+    }
+    .hero h1 .accent { display: block; color: var(--accent); }
+    .hero-sub { margin: 0 0 16px; color: #cbd5e1; font-size: 15px; word-break: keep-all; max-width: 46ch; }
+    .hero-sub strong { color: #fff; }
+    .incheon-pill {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700;
+      color: #fdba74; background: rgba(249, 115, 22, 0.14); border: 1px solid rgba(249, 115, 22, 0.35);
+      padding: 6px 12px; border-radius: 999px; word-break: keep-all;
+    }
+
+    .hero-book-card {
+      background: rgba(18, 20, 24, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 22px; padding: 22px 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .card-pill {
+      display: inline-block; font-size: 11.5px; font-weight: 700; color: #fdba74;
+      background: rgba(249, 115, 22, 0.15); border: 1px solid rgba(249, 115, 22, 0.3);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .card-title { font-size: 20px; font-weight: 900; margin: 0 0 4px; letter-spacing: -0.02em; }
+    .card-price { font-size: 36px; font-weight: 900; color: var(--accent); letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 4px; }
+    .card-note { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+
+    .book-list { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; font-size: 13.5px; color: #e2e8f0; }
+    .book-list li { display: flex; align-items: flex-start; gap: 8px; word-break: keep-all; }
+    .book-list strong { color: var(--green); }
+    .book-check {
+      width: 18px; height: 18px; border-radius: 50%; background: rgba(249, 115, 22, 0.16);
+      color: #fdba74; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 900; flex-shrink: 0; margin-top: 2px;
+    }
+
+    .btn-naver {
+      display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 54px;
+      padding: 0 16px; border-radius: 14px; background: var(--naver); color: #fff;
+      font-size: 16px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none;
+      box-shadow: 0 10px 26px rgba(3, 199, 90, 0.32); word-break: keep-all; text-align: center;
+    }
+    .btn-naver:active { background: var(--naver-dark); transform: scale(0.99); }
+    .naver-mark {
+      width: 22px; height: 22px; border-radius: 6px; background: #fff; color: var(--naver);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: "Barlow Condensed", "Pretendard", sans-serif; font-weight: 900; font-size: 15px; flex-shrink: 0;
+    }
+    .book-cta-note { margin-top: 10px; font-size: 11.5px; color: var(--muted); text-align: center; word-break: keep-all; }
+    .book-etc { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 11.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+
+    section { padding: 30px 0; }
+    .sec-title { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; word-break: keep-all; }
+    .sec-desc { font-size: 14px; color: var(--muted); margin: 0 0 18px; word-break: keep-all; }
+
+    .cards-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 720px) { .cards-3 { grid-template-columns: repeat(3, 1fr); } }
+    .feat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .feat-icon { font-size: 22px; margin-bottom: 10px; }
+    .feat-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .feat-body { font-size: 13.5px; color: var(--muted); word-break: keep-all; }
+
+    .tags-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag {
+      font-size: 12.5px; font-weight: 600; color: #e2e8f0; background: var(--surface-2);
+      border: 1px solid var(--border); padding: 7px 12px; border-radius: 999px;
+    }
+
+    .faq-list { display: grid; gap: 10px; }
+    details.faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    details.faq-item summary { font-size: 14.5px; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item p { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); word-break: keep-all; }
+
+    .final-cta {
+      margin-top: 6px; background: linear-gradient(180deg, rgba(249, 115, 22, 0.12), rgba(20, 22, 26, 0.9));
+      border: 1px solid rgba(249, 115, 22, 0.32); border-radius: 18px; padding: 20px 18px; text-align: center;
+    }
+    .final-cta h3 { margin: 0 0 4px; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; word-break: keep-all; }
+    .final-cta p { margin: 0 0 14px; font-size: 13px; color: var(--muted); word-break: keep-all; }
+    .final-cta .btn-naver { max-width: 420px; margin: 0 auto; }
+
+    .sticky-cta {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: rgba(11, 12, 14, 0.94); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    }
+    .sticky-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .sticky-price { display: flex; flex-direction: column; }
+    .sticky-price small { font-size: 11px; color: var(--muted); }
+    .sticky-price strong { font-size: 16px; color: var(--accent); font-weight: 900; }
+    .sticky-btn {
+      flex: 1; max-width: 260px; height: 46px; border-radius: 12px; background: var(--naver);
+      color: #fff; font-size: 14.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      text-decoration: none; box-shadow: 0 8px 20px rgba(3, 199, 90, 0.28); word-break: keep-all;
+    }
+    .sticky-btn:active { background: var(--naver-dark); }
+    .sticky-btn .naver-mark { width: 20px; height: 20px; font-size: 13px; border-radius: 5px; }
+
+    /* 센터 실제 훈련 영상 카드 */
+    .hero-video-band { position: relative; z-index: 2; padding: 0 0 30px; }
+    .video-card {
+      display: grid; grid-template-columns: 1fr; gap: 14px; align-items: center;
+      background: rgba(18, 20, 24, 0.82); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px; padding: 14px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    .video-frame {
+      position: relative; width: 100%; max-width: 212px; margin: 0 auto;
+      aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden;
+      background: #000; border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .video-copy { text-align: center; }
+    .video-live {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800;
+      color: #fdba74; background: rgba(249, 115, 22, 0.14); border: 1px solid rgba(249, 115, 22, 0.32);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 9px;
+    }
+    .video-live i {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+      display: inline-block; animation: livePulse 1.8s ease-in-out infinite;
+    }
+    @keyframes livePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    .video-title { font-size: 16.5px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 6px; word-break: keep-all; }
+    .video-desc { font-size: 13px; color: var(--muted); margin: 0; word-break: keep-all; }
+    @media (min-width: 640px) {
+      .video-card { grid-template-columns: 168px 1fr; gap: 20px; padding: 16px 18px; }
+      .video-frame { max-width: 168px; }
+      .video-copy { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">HYROX OFFICIAL</span>
+        <span>APX 화명</span>
+      </div>
+      <div class="loc-pill">부산 북구 화명동</div>
+    </div>
+  </header>
+
+  <div class="hero-wrap">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="container hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-kicker">2027.05 BYD HYROX INCHEON 실전 대비</div>
+          <h1>
+            <span class="accent">5월 인천 하이록스</span>
+            완주 프로젝트
+          </h1>
+          <p class="hero-sub">
+            <strong>공식 규격 장비로 실전 페이스를 먼저 점검하세요.</strong><br />
+            부산 북구 화명동 APX 하이록스 공식센터에서 8개 스테이션 전환 훈련을 7일간 직접 경험할 수 있습니다.
+          </p>
+          <div class="incheon-pill">🔥 인천 대회 선수권 전 종목 매진 · 실전 대비반 모집</div>
+        </div>
+
+        <div class="hero-book-card" id="heroBook">
+          <span class="card-pill">5월 인천 대회 실전 대비반</span>
+          <h2 class="card-title">7일 체험권</h2>
+          <div class="card-price">₩30,000</div>
+          <div class="card-note">1일 4,300원꼴 · 선착순 특가</div>
+
+          <ul class="book-list">
+            <li><span class="book-check">✓</span>월~토 오전 9:30 ~ 오후 9:00 <strong>자유 방문</strong></li>
+            <li><span class="book-check">✓</span>네이버 예약 <strong>바로확정</strong> — 날짜만 고르면 끝</li>
+            <li><span class="book-check">✓</span>부산 북구 화명동 APX 하이록스 공식센터</li>
+          </ul>
+
+          <a class="btn-naver" href="https://m.booking.naver.com/booking/5/bizes/1798908/items/8306237" target="_blank" rel="noopener">
+            <span class="naver-mark" aria-hidden="true">N</span>
+            <span>네이버로 7일 체험권 예약하기 →</span>
+          </a>
+          <div class="book-cta-note">날짜 선택만 하면 예약 확정 · 결제도 네이버에서 한 번에</div>
+          <div class="book-etc">매주 일요일 휴무 · 개인 운동복·실내 운동화 지참 · 주차 지원 불가</div>
+        </div>
+      </div>
+
+      <div class="hero-video-band">
+        <div class="video-card">
+          <div class="video-frame">
+            <video src="../video/apx-reel.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="APX 하이록스 화명 센터 실제 훈련 영상"></video>
+          </div>
+          <div class="video-copy">
+            <div class="video-live"><i></i>센터 실제 훈련 영상 · 13초</div>
+            <div class="video-title">장비부터 분위기까지, 눈으로 먼저 확인하세요</div>
+            <p class="video-desc">부산 화명동 APX 하이록스 공식센터에서 실제로 진행되는 훈련 모습입니다. 슬레드·스키에르그·월볼까지 대회 규격 그대로 세팅되어 있어, 대회 당일의 감각을 미리 익힐 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section>
+      <h2 class="sec-title">인천 대회 준비, 왜 공식센터에서 해야 할까요?</h2>
+      <p class="sec-desc">대회 당일 당황하지 않으려면 공식 규격 장비와 컴프로마이즈 러닝(Compromised Running) 감각이 필수입니다.</p>
+      <div class="cards-3">
+        <div class="feat-card">
+          <div class="feat-icon">🏋️</div>
+          <div class="feat-title">대회 규격 그대로 세팅</div>
+          <div class="feat-body">공식 슬레드 무게와 터프, 스키에르그·로잉·월볼까지 대회장 환경과 동일한 스펙으로 훈련합니다.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">⏱️</div>
+          <div class="feat-title">기록 단축 페이스 전략</div>
+          <div class="feat-body">오픈/프로/더블 디비전 목표에 맞춰 스테이션 전환 속도와 심박 관리 루틴을 코칭해 드립니다.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📅</div>
+          <div class="feat-title">예약 즉시 바로확정</div>
+          <div class="feat-body">네이버 예약에서 원하는 날짜만 고르면 바로 확정됩니다. 센터 위치와 준비물은 예약 안내에서 확인하세요.</div>
+        </div>
+      </div>
+      <div class="tags-wrap">
+        <span class="tag">#SkiErg</span><span class="tag">#SledPush</span><span class="tag">#SledPull</span>
+        <span class="tag">#BurpeeBroadJump</span><span class="tag">#Rowing</span><span class="tag">#FarmersCarry</span>
+        <span class="tag">#SandbagLunges</span><span class="tag">#WallBalls</span>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">자주 묻는 질문</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>대회 경험이 없어도 실전 대비반에 들어갈 수 있나요? <span>+</span></summary>
+          <p>네, 가능합니다. 첫 방문 시 현재 체력과 목표 기록에 맞춰 무게와 페이스를 세팅해 드립니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>7일 체험권은 어떻게 예약하나요? <span>+</span></summary>
+          <p>페이지의 <strong style="color:var(--text)">네이버로 7일 체험권 예약하기</strong> 버튼에서 원하는 방문 날짜와 수량을 고르면 예약이 바로 확정됩니다. 결제도 네이버 예약에서 한 번에 끝낼 수 있어요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>이용 시간과 준비물은 어떻게 되나요? <span>+</span></summary>
+          <p>월~토 오전 9:30 ~ 오후 9:00 이용 가능하며, 매주 일요일은 휴무입니다. 첫 방문일부터 7일간 자유롭게 오시면 되고, 개인 운동복과 실내 운동화만 챙겨 주세요. 주차 지원은 어렵습니다.</p>
+        </details>
+      </div>
+
+      <div class="final-cta">
+        <h3>7일 체험권 ₩30,000</h3>
+        <p>네이버 예약에서 날짜만 고르면 바로 확정됩니다.</p>
+        <a class="btn-naver" href="https://m.booking.naver.com/booking/5/bizes/1798908/items/8306237" target="_blank" rel="noopener">
+          <span class="naver-mark" aria-hidden="true">N</span>
+          <span>네이버로 7일 체험권 예약하기 →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-cta">
+    <div class="sticky-inner">
+      <div class="sticky-price"><small>인천 대회 대비 7일</small><strong>₩30,000</strong></div>
+      <a class="sticky-btn" href="https://m.booking.naver.com/booking/5/bizes/1798908/items/8306237" target="_blank" rel="noopener">
+        <span class="naver-mark" aria-hidden="true">N</span>
+        <span>네이버로 예약하기 →</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("heroCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, t = 0;
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth; h = canvas.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize(); window.addEventListener("resize", resize);
+      const particles = Array.from({ length: 26 }, (_, i) => ({
+        x: Math.random(), speed: 0.0014 + Math.random() * 0.0022, len: 40 + Math.random() * 90,
+        alpha: 0.08 + Math.random() * 0.2, lane: i % 5
+      }));
+      function draw() {
+        t += 0.016; ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = "rgba(255,255,255,0.05)"; ctx.lineWidth = 1;
+        for (let i = 1; i <= 6; i++) { const y = (h / 7) * i; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+        particles.forEach((p) => {
+          p.x += p.speed; if (p.x > 1.2) p.x = -0.2;
+          const px = p.x * w, py = ((p.lane + 1) / 6) * h + Math.sin(t + p.lane) * 6;
+          const grad = ctx.createLinearGradient(px - p.len, py, px, py);
+          grad.addColorStop(0, "rgba(249,115,22,0)"); grad.addColorStop(1, `rgba(249,115,22,${p.alpha})`);
+          ctx.strokeStyle = grad; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px - p.len, py); ctx.lineTo(px, py); ctx.stroke();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+</body>
+</html>
